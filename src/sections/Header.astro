@@ -1,1 +1,102 @@
-<header></header>
+---
+import { Menu, X } from "@lucide/astro";
+import Logo from "../../public/favicon.svg";
+
+const links = [
+  { label: "Sobre Mi", href: "/about" },
+  { label: "Servicios", href: "/portfolio" },
+  { label: "Redes Sociales", href: "/social" },
+  { label: "Contacto", href: "/contact" },
+];
+---
+
+<header id="site-header" class="bg-wine relative z-1 text-white">
+  <nav
+    id="navigation"
+    aria-label="Principal"
+    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-5 py-4 sm:px-8 md:flex-nowrap lg:px-12"
+  >
+    <a id="logo" href="/" aria-label="Natalia Santiago">
+      <Logo class="size-12" />
+    </a>
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Menú principal"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      class="group size-12 cursor-pointer items-center justify-center rounded-md hover:bg-white/10"
+      hidden
+    >
+      <Menu class="group-aria-expanded:hidden" aria-hidden="true" />
+      <X class="hidden group-aria-expanded:block" aria-hidden="true" />
+    </button>
+    <div id="mobile-menu" class="menu-panel">
+      <ul
+        class="min-h-0 font-body text-lg font-semibold max-md:overflow-hidden md:flex md:items-center md:gap-8"
+      >
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="block hover:text-gray-300 max-md:py-2.5 max-md:-outline-offset-2"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const navigation = document.getElementById("navigation");
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+
+  if (navigation && toggle) {
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+    });
+
+    navigation.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true" &&
+        toggle.offsetWidth
+      ) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+
+    toggle.hidden = false;
+  }
+</script>
+
+<style>
+  #menu-toggle {
+    display: none;
+  }
+
+  @media (width < 48rem) {
+    #menu-toggle:not([hidden]) {
+      display: inline-flex;
+    }
+
+    .menu-panel {
+      display: grid;
+      width: 100%;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 300ms var(--ease-out-quart);
+    }
+
+    #menu-toggle:not([hidden])[aria-expanded="false"] + .menu-panel {
+      grid-template-rows: 0fr;
+      visibility: hidden;
+    }
+  }
+</style>
