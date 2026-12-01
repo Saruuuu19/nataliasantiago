@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* ─────────────────────────────── Fonts ─────────────────────────────── */
 /* Self-hosted (public/fonts) — removed the Astro Fonts API */
@@ -26,29 +28,60 @@
 
 /* ─────────────────────────── Design tokens ─────────────────────────── */
 @theme {
+  /* Page and dark surfaces */
   --color-bg: #f0edea;
   --color-surface: #14110f;
 
-  --color-ink: #2b2622; /* main text on light */
-  --color-ink-inverted: #ffffff; /* main text on dark */
+  /* Text on light and dark surfaces */
+  --color-ink: #2b2622;
+  --color-ink-inverted: #ffffff;
+  --color-muted: #6f6a65;
+  --color-muted-inverted: #e3dcdc;
 
+  /* Brand colors and accent gradient */
   --color-wine: #550707;
   --color-pink: #f6a8c4;
   --color-pink-strong: #b03a46;
-
-  --color-line: #e8dcc8; /* hairlines / warm card fills */
-  --color-muted: #6f6a65; /* secondary text */
-  --color-muted-inverted: #e3dcdc; /* secondary text on dark */
-  --color-whatsapp: #25d366; /* brand green — floating CTA */
-  --color-error: #e02424; /* form error */
-
   --gradient-accent: linear-gradient(to right, #f1abab 0%, #f6a8c4 100%);
 
+  /* Dividers and card fills */
+  --color-line: #e8dcc8;
+
+  /* Form errors and WhatsApp actions */
+  --color-error: #e02424;
+  --color-whatsapp: #25d366;
+
+  /* Typography */
   --font-display: "Raleway", system-ui, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
 
-  /* Tailwind ease-out-quart utility */
+  /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@theme inline {
+  /* shadcn surfaces and their text */
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-bg);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-bg);
+  --color-popover-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-muted);
+
+  /* shadcn actions and feedback */
+  --color-primary: var(--color-pink);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-line);
+  --color-secondary-foreground: var(--color-ink);
+  --color-accent: var(--color-line);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-error);
+
+  /* shadcn borders, inputs and focus */
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-pink);
 }
 
 /* ───────────────────────────── Utilities ───────────────────────────── */
