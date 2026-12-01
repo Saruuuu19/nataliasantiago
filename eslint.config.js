@@ -1,0 +1,10 @@
+import eslint from '@eslint/js';
+import astro from 'eslint-plugin-astro';
+
+export default [
+  eslint.configs.recommended,
+  ...astro.configs['flat/recommended'],
+  {
+    ignores: ['dist/**', '.astro/**', 'node_modules/**'],
+  },
+];

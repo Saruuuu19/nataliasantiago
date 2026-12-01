@@ -1,22 +1,40 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+## Package manager
 
-```
-astro dev --background
-```
+Use **pnpm** for installing dependencies and running project scripts. Keep `pnpm-lock.yaml` in sync when dependencies change.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Development commands
 
-## Documentation
+- Start the development server: `pnpm dev` (Astro runs in the foreground; leave it running and provide the local preview URL after changes).
+- Build for production: `pnpm build`.
+- Check code quality: `pnpm lint`.
+- Check formatting: `pnpm format:check`.
+- Apply formatting when needed: `pnpm format`.
+
+After every code change, run `pnpm lint`, start or refresh the site with `pnpm dev`, and share the preview URL so the user can review it. If the dev server is already running, keep using it.
+
+## Project structure
+
+- `src/pages/`: Astro routes and page entry points.
+- `src/layouts/`: Shared page layouts.
+- `src/sections/`: Page sections and larger UI components.
+- `src/components/`: Reusable UI components (create when needed).
+- `src/styles/`: Global styles and design tokens.
+- `src/assets/images/`, `src/assets/portafolio-images/`, `src/assets/svg/`: Imported images and SVG assets.
+- `public/`: Static files served as-is, including fonts and favicons.
+- `astro.config.mjs`: Astro and Vite configuration.
+- `eslint.config.js`, `.prettierrc.mjs`: Lint and formatting configuration.
+
+## Astro documentation
 
 Full documentation: https://docs.astro.build
 
-Consult these guides before working on related tasks:
+Consult these guides before related work:
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- [Routing](https://docs.astro.build/en/guides/routing/)
+- [Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Content collections](https://docs.astro.build/en/guides/content-collections/)
+- [Styling](https://docs.astro.build/en/guides/styling/)
+- [Internationalization](https://docs.astro.build/en/guides/internationalization/)

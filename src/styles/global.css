@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────── Fonts ─────────────────────────────── */
+/* Self-hosted (public/fonts) — removed the Astro Fonts API */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/raleway-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Raleway";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/raleway-700-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+}
+
+/* ─────────────────────────── Design tokens ─────────────────────────── */
+@theme {
+  --color-bg: #f0edea;
+  --color-surface: #14110f;
+
+  --color-ink: #2b2622; /* main text on light */
+  --color-ink-inverted: #ffffff; /* main text on dark */
+
+  --color-wine: #550707;
+  --color-pink: #f6a8c4;
+  --color-pink-strong: #b03a46;
+
+  --color-line: #e8dcc8; /* hairlines / warm card fills */
+  --color-muted: #6f6a65; /* secondary text */
+  --color-muted-inverted: #e3dcdc; /* secondary text on dark */
+  --color-whatsapp: #25d366; /* brand green — floating CTA */
+  --color-error: #e02424; /* form error */
+
+  --gradient-accent: linear-gradient(to right, #f1abab 0%, #f6a8c4 100%);
+
+  --font-display: "Raleway", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Tailwind ease-out-quart utility */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ───────────────────────────── Utilities ───────────────────────────── */
+@layer utilities {
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-accent {
+    /* background-image (not shorthand) so bg-size/bg-position utilities
+       keep working and the hover slide can animate */
+    background-image: var(--gradient-accent);
+  }
+}
+
+/* ─────────────────────────────── Base ─────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keep anchor targets clear of the sticky header */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─────────────────────────────── Motion ─────────────────────────────── */
+/* Reveal + hero load. Gated behind html.js so content is never hidden when
+   JS is off, and behind prefers-reduced-motion for users who opt out. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s var(--ease-out-quart),
+      transform 0.7s var(--ease-out-quart);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Staggered children (service cards, gallery items) */
+  html.js [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s var(--ease-out-quart),
+      transform 0.6s var(--ease-out-quart);
+  }
+  html.js [data-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(1) {
+    transition-delay: 0.06s;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(2) {
+    transition-delay: 0.14s;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(3) {
+    transition-delay: 0.22s;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(4) {
+    transition-delay: 0.3s;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(5) {
+    transition-delay: 0.38s;
+  }
+  html.js [data-stagger].is-visible > *:nth-child(6) {
+    transition-delay: 0.46s;
+  }
+
+  /* Hero load — image first, then text top-to-bottom (≤1.2s total) */
+  html.js [data-hero] .hero-img-reveal,
+  html.js [data-hero] .hero-reveal {
+    opacity: 0;
+  }
+  html.js [data-hero].is-loaded .hero-img-reveal {
+    animation: hero-img 0.8s var(--ease-out-quart) both;
+  }
+  html.js [data-hero].is-loaded .hero-reveal {
+    animation: hero-rise 0.5s var(--ease-out-quart) both;
+  }
+  html.js [data-hero].is-loaded .hero-reveal-1 {
+    animation-delay: 0.15s;
+  }
+  html.js [data-hero].is-loaded .hero-reveal-2 {
+    animation-delay: 0.3s;
+  }
+  html.js [data-hero].is-loaded .hero-reveal-3 {
+    animation-delay: 0.42s;
+  }
+  html.js [data-hero].is-loaded .hero-reveal-4 {
+    animation-delay: 0.55s;
+  }
+  html.js [data-hero].is-loaded .hero-reveal-5 {
+    animation-delay: 0.68s;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-img {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile menu — reduced-motion is handled by the global rule below */
+#mobile-menu.open {
+  animation: menu-in 0.3s var(--ease-out-quart);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
