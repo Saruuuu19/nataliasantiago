@@ -1,1 +1,147 @@
-<section></section>
+---
+import { Image } from "astro:assets";
+import { Marker, MarkerContent } from "@/components/ui/marker";
+import portrait from "@/assets/images/about-portrait.avif";
+import photoshop from "@/assets/svg/adobe-photoshop.svg?url";
+import illustrator from "@/assets/svg/adobe-illustrator.svg?url";
+import indesign from "@/assets/svg/adobe-indesign.svg?url";
+import afterEffects from "@/assets/svg/adobe-after-effects.svg?url";
+import premiere from "@/assets/svg/adobe-premiere.svg?url";
+
+const skills = [
+  { name: "Adobe Photoshop", logo: photoshop },
+  { name: "Adobe Illustrator", logo: illustrator },
+  { name: "Adobe InDesign", logo: indesign },
+  { name: "Adobe After Effects", logo: afterEffects },
+  { name: "Adobe Premiere Pro", logo: premiere },
+];
+---
+
+<section
+  id="about"
+  aria-labelledby="about-title"
+  class="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20 lg:px-12"
+>
+  <Marker
+    variant="separator"
+    className="gap-3 before:bg-wine/25 after:bg-wine/25 sm:gap-5"
+  >
+    <h2 id="about-title">
+      <MarkerContent
+        className="font-display text-wine text-sm font-bold tracking-[0.16em]"
+      >
+        SOBRE MI
+      </MarkerContent>
+    </h2>
+  </Marker>
+
+  <div
+    class="mt-9 grid items-start gap-x-8 gap-y-9 md:mt-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.68fr)] xl:gap-x-12"
+  >
+    <Image
+      src={portrait}
+      alt="Retrato de Natalia Santiago"
+      format="avif"
+      widths={[320, 420, 521]}
+      sizes="(min-width: 80rem) 390px, (min-width: 64rem) 33vw, (min-width: 48rem) 38vw, min(100vw - 2.5rem, 22rem)"
+      class="mx-auto h-auto w-full max-w-88 md:max-w-none"
+    />
+
+    <div>
+      <h3
+        lang="en"
+        class="font-display text-wine text-[clamp(3.5rem,6vw,5.75rem)] leading-[0.9] font-bold tracking-[-0.04em]"
+      >
+        HELLO
+      </h3>
+      <p class="mt-4 text-2xl leading-tight font-bold">Soy Natalia Santiago.</p>
+
+      <div class="mt-4 max-w-prose space-y-3 text-base leading-relaxed">
+        <p>
+          Estudio diseño gráfico y me enamoré de contar historias con la cámara.
+          Hoy produzco ads y contenido de marketing para marcas, así que sé qué
+          hace que alguien frene el scroll y qué hace que una pieza venda.
+        </p>
+        <p>
+          Cuido la luz, el color y el ritmo en foto y video hasta que cada pieza
+          se vea auténtica y cumpla su trabajo: que tu marca se note y la gente
+          reaccione.
+        </p>
+        <p>
+          Trabajo de cerca contigo para que el resultado suene a tu marca, no a
+          una fórmula.
+        </p>
+      </div>
+
+      <div class="border-wine/20 mt-7 border-t pt-6">
+        <h3 lang="en" class="font-display text-wine text-xl font-bold">
+          EDUCATION
+        </h3>
+        <ul class="mt-3 space-y-3">
+          <li class="flex items-baseline gap-2">
+            <span class="text-wine font-bold" aria-hidden="true">+</span>
+            <div>
+              <p class="font-bold">Producción Gráfica y Multimedial</p>
+              <p class="text-muted text-sm">
+                Institución Universitaria de Barranquilla | 2025–2027
+              </p>
+            </div>
+          </li>
+          <li class="flex items-baseline gap-2">
+            <span class="text-wine font-bold" aria-hidden="true">+</span>
+            <div>
+              <p class="font-bold">
+                Tecnólogo en Desarrollo de Medios Gráficos Visuales
+              </p>
+              <p class="text-muted text-sm">SENA | 2025–2027</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="border-wine/20 space-y-7 md:col-span-2 md:grid md:grid-cols-subgrid md:space-y-0 md:max-lg:border-t md:max-lg:pt-6 lg:col-span-1 lg:block lg:space-y-7 lg:pt-1"
+    >
+      <div>
+        <h3 class="font-display text-wine text-xl font-bold">HABILIDADES</h3>
+        <ul class="mt-4 flex flex-wrap items-center gap-2.5" role="list">
+          {
+            skills.map(({ name, logo }) => (
+              <li>
+                <img
+                  src={logo}
+                  alt={name}
+                  title={name}
+                  width="40"
+                  height="40"
+                  class="size-8 object-contain xl:size-10"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div
+        class="border-wine/20 border-t pt-6 md:border-t-0 md:pt-0 lg:border-t lg:pt-6"
+      >
+        <h3 class="font-display text-wine text-xl font-bold">EXPERIENCIA</h3>
+        <dl class="mt-3 space-y-4">
+          <div>
+            <dt class="text-muted text-sm font-semibold">2025–2026</dt>
+            <dd class="leading-snug font-bold">
+              Fotógrafa para agencia turística
+            </dd>
+          </div>
+          <div>
+            <dt class="text-muted text-sm font-semibold">2026–Presente</dt>
+            <dd class="leading-snug font-bold">
+              Productora y diseñadora para agencia de hoteles
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
