@@ -12,7 +12,7 @@ Use **pnpm** for installing dependencies and running project scripts. Keep `pnpm
 - Check formatting: `pnpm format:check`.
 - Apply formatting when needed: `pnpm format`.
 
-After every code change, run `pnpm lint`, start or refresh the site with `pnpm dev`, and share the preview URL so the user can review it. If the dev server is already running, keep using it.
+After every code change, run `pnpm lint`, start or refresh the site with `pnpm dev`, and share the preview URL so the user can review it. If the dev server was already running, dont start a new one and keep using that one.
 
 ## Project structure
 
