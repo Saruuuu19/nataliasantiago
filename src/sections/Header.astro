@@ -10,7 +10,7 @@ const links = [
 ];
 ---
 
-<header id="site-header" class="bg-wine relative z-1 text-white">
+<header id="site-header" class="bg-wine relative z-10 text-white">
   <nav
     id="navigation"
     aria-label="Principal"
@@ -31,43 +31,35 @@ const links = [
       <Menu class="group-aria-expanded:hidden" aria-hidden="true" />
       <X class="hidden group-aria-expanded:block" aria-hidden="true" />
     </button>
-    <div id="mobile-menu" class="menu-panel">
-      <ul
-        class="min-h-0 font-body text-lg font-semibold max-md:overflow-hidden md:flex md:items-center md:gap-8"
-      >
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="block hover:text-gray-300 max-md:py-2.5 max-md:-outline-offset-2"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <ul
+      id="mobile-menu"
+      class="w-full text-lg font-semibold md:flex md:w-auto md:items-center md:gap-8"
+    >
+      {
+        links.map(({ label, href }) => (
+          <li>
+            <a href={href} class="block py-2.5 hover:text-gray-300 md:py-0">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
 </header>
 
 <script>
-  const navigation = document.getElementById("navigation");
-  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const nav = document.getElementById("navigation");
+  const toggle = document.getElementById("menu-toggle");
 
-  if (navigation && toggle) {
+  if (nav && toggle) {
     toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
     });
 
-    navigation.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        toggle.getAttribute("aria-expanded") === "true" &&
-        toggle.offsetWidth
-      ) {
+    nav.addEventListener("keydown", ({ key }) => {
+      if (key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         toggle.setAttribute("aria-expanded", "false");
         toggle.focus();
       }
@@ -87,16 +79,8 @@ const links = [
       display: inline-flex;
     }
 
-    .menu-panel {
-      display: grid;
-      width: 100%;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 300ms var(--ease-out-quart);
-    }
-
-    #menu-toggle:not([hidden])[aria-expanded="false"] + .menu-panel {
-      grid-template-rows: 0fr;
-      visibility: hidden;
+    #menu-toggle:not([hidden])[aria-expanded="false"] + #mobile-menu {
+      display: none;
     }
   }
 </style>
