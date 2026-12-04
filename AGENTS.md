@@ -14,6 +14,12 @@ Use **pnpm** for installing dependencies and running project scripts. Keep `pnpm
 
 After every code change, run `pnpm lint`, start or refresh the site with `pnpm dev`, and share the preview URL so the user can review it. If the dev server was already running, dont start a new one and keep using that one.
 
+## Code style
+
+- Write semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<figure>`, `<dl>`, etc.) and avoid `<div>` wrappers unless strictly necessary.
+- Keep code clean and concise, minimizing the number of lines of code.
+- Use simple, standard Tailwind utility classes (e.g., `text-7xl`, `grid-cols-12`, `col-span-5`, `leading-none`, `tracking-tight`). Avoid arbitrary values and complicated CSS calculations (e.g., no `md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]`, `text-[clamp(...)]`, or `pt-[max(...)]`).
+
 ## Project structure
 
 - `src/pages/`: Astro routes and page entry points.
