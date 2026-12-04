@@ -7,51 +7,41 @@ import BgHeroMobileUrl from "@/assets/images/bg-hero-sm.avif?url";
 
 <section
   id="site-home"
-  class="bg-surface text-ink-inverted relative isolate flex overflow-hidden md:min-h-[max(39rem,calc(100svh-5rem))] md:items-center"
+  class="bg-surface text-ink-inverted before:via-surface/65 before:to-surface/70 md:before:from-surface/70 relative isolate flex overflow-hidden before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-linear-to-b before:from-transparent before:from-45% before:via-65% md:min-h-160 md:items-center md:before:bg-linear-to-r md:before:from-0% md:before:via-transparent md:before:via-55% md:before:to-transparent lg:min-h-180"
 >
-  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <picture>
-      <source media="(min-width: 48rem)" srcset={BgHeroUrl} />
-      <img
-        class="h-full w-full object-cover object-[38%_top] md:object-center"
-        src={BgHeroMobileUrl}
-        alt=""
-        fetchpriority="high"
-      />
-    </picture>
-    <div
-      class="via-surface/65 to-surface/70 md:from-surface/70 absolute inset-0 bg-linear-to-b from-transparent from-44% via-64% md:bg-linear-to-r md:from-0% md:via-transparent md:via-55% md:to-transparent"
-    >
-    </div>
-  </div>
-
-  <div
-    class="mx-auto w-full max-w-7xl px-5 pt-[max(20.75rem,72vw)] pb-6 sm:px-8 md:py-20 lg:px-12"
+  <picture
+    class="pointer-events-none absolute inset-0 -z-20"
+    aria-hidden="true"
   >
-    <p
-      class="font-body text-muted-inverted mb-3 text-sm font-semibold sm:text-base"
-    >
+    <source media="(min-width: 48rem)" srcset={BgHeroUrl} />
+    <img
+      class="size-full object-cover object-top md:object-center"
+      src={BgHeroMobileUrl}
+      alt=""
+      fetchpriority="high"
+    />
+  </picture>
+
+  <header
+    class="mx-auto w-full max-w-7xl px-5 pt-80 pb-8 sm:px-8 sm:pt-96 md:py-20 lg:px-12"
+  >
+    <p class="text-muted-inverted mb-3 text-sm font-semibold sm:text-base">
       Productora, diseñadora y fotógrafa
     </p>
     <h1
-      class="font-display text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.94] font-bold tracking-tight"
+      class="font-display text-5xl leading-none font-bold tracking-tight sm:text-7xl lg:text-8xl"
     >
       NATALIA<br />
       <span class="text-pink">SANTIAGO</span>
     </h1>
-    <p
-      class="text-muted-inverted mt-4 max-w-[38ch] text-base sm:text-lg md:mt-5"
-    >
+    <p class="text-muted-inverted mt-4 max-w-md text-base sm:text-lg md:mt-5">
       Branding, contenido para redes y producción audiovisual para marcas que
       quieren destacar y conectar de verdad con su audiencia
     </p>
-    <div class="mt-5 flex flex-wrap gap-3 md:mt-7">
+    <nav aria-label="Acciones" class="mt-6 flex flex-wrap gap-3">
       <Button href="/portfolio" size="lg">
         Ver portafolio
-        <ArrowUpRight
-          class="inline size-4 align-text-bottom"
-          aria-hidden="true"
-        />
+        <ArrowUpRight class="size-4" aria-hidden="true" />
       </Button>
       <Button
         href="/contact"
@@ -61,6 +51,6 @@ import BgHeroMobileUrl from "@/assets/images/bg-hero-sm.avif?url";
       >
         Contacto
       </Button>
-    </div>
-  </div>
+    </nav>
+  </header>
 </section>
