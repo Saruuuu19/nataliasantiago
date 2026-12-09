@@ -1,0 +1,19 @@
+---
+import { Marker, MarkerContent } from "@/components/ui/marker";
+import { cn } from "@/lib/utils";
+
+const { id, label, class: className } = Astro.props;
+---
+
+<Marker
+  variant="separator"
+  className={cn("before:bg-wine/25 after:bg-wine/25 gap-3 sm:gap-5", className)}
+>
+  <h2 id={id}>
+    <MarkerContent
+      className="font-display text-wine text-sm font-bold tracking-widest"
+    >
+      {label}
+    </MarkerContent>
+  </h2>
+</Marker>

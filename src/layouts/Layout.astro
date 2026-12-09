@@ -1,28 +1,31 @@
 ---
 import "../styles/global.css";
+import GalleryLightbox from "@/components/GalleryLightbox.astro";
+import { SITE } from "@/lib/site";
 ---
 
 <!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="description" content="Portafolio de Natalia Santiago, productora, diseñadora y fotógrafa" />
-        <meta name="keywords" content="Natalia Santiago, productora, diseñadora, fotógrafa, portafolio" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
-        <title>Natalia Santiago</title>
-    </head>
-    <body>
-        <slot />
-    </body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={SITE.description} />
+    <meta name="keywords" content={SITE.keywords} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{SITE.name}</title>
+  </head>
+  <body>
+    <slot />
+    <GalleryLightbox />
+  </body>
 </html>
 
 <style is:global>
-    html,
-    body {
-        margin: 0;
-        width: 100%;
-        height: 100%;
-    }
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
 </style>
