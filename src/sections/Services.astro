@@ -1,1 +1,121 @@
-<section></section>
+---
+import WhatsappIcon from "@/assets/svg/whatsapp.svg";
+import GalleryStack from "@/components/GalleryStack.astro";
+import SectionMarker from "@/components/SectionMarker.astro";
+import { Button } from "@/components/ui/button";
+import { SERVICES } from "@/data/services";
+import { whatsappUrl } from "@/lib/site";
+
+const whatsapp = whatsappUrl(
+  "Hola Natalia, quiero hablar sobre un proyecto para mi marca.",
+);
+---
+
+<section
+  id="services"
+  aria-labelledby="services-title"
+  class="mx-auto grid max-w-7xl gap-y-10 px-5 py-14 sm:px-8 md:py-20 lg:px-12"
+>
+  <SectionMarker id="services-title" label="SERVICIOS" />
+
+  <p
+    class="font-display text-wine text-6xl leading-none font-bold tracking-tight sm:text-8xl"
+  >
+    LO QUE HAGO
+  </p>
+
+  <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    {
+      SERVICES.map(({ title, description, tags, gallery }, i) => (
+        <li
+          class:list={[
+            "bg-gradient-glow text-ink-inverted grid min-h-64 grid-cols-12 gap-x-4 gap-y-6 rounded-2xl p-6 sm:gap-x-6 sm:p-8",
+            i === 0 && "min-h-96 md:col-span-2 lg:row-span-2 lg:p-10",
+          ]}
+        >
+          <header
+            class:list={[
+              "flex min-w-0 flex-col gap-4",
+              i === 0 ? "col-span-7" : "col-span-7 lg:col-span-6 xl:col-span-7",
+            ]}
+          >
+            <h3
+              class:list={[
+                "font-display mb-auto leading-none font-bold tracking-tight",
+                i === 0
+                  ? "text-2xl sm:text-5xl lg:max-w-min"
+                  : "text-2xl xl:text-3xl",
+              ]}
+            >
+              <span class="text-pink mb-2 block text-sm tracking-normal">
+                0{i + 1}
+              </span>
+              {title}
+            </h3>
+
+            <p
+              class:list={[
+                "text-muted-inverted max-w-md leading-relaxed",
+                i === 0 ? "sm:text-lg" : "text-sm xl:text-base",
+              ]}
+            >
+              {description}
+            </p>
+          </header>
+
+          <figure
+            class:list={[
+              "self-start justify-self-end",
+              i === 0
+                ? "col-span-5 pt-6 sm:pt-8 lg:pt-12"
+                : "col-span-5 lg:col-span-6 xl:col-span-5",
+            ]}
+          >
+            <GalleryStack
+              title={title}
+              items={gallery}
+              size={i === 0 ? "lg" : "default"}
+              placeholder="9:16"
+            />
+          </figure>
+
+          <footer class="col-span-12 self-end">
+            <ul class="flex flex-wrap gap-2" aria-label="Incluye">
+              {tags.map((tag) => (
+                <li class="border-pink rounded-full border-[1.5px] px-3 py-1 text-sm">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </footer>
+        </li>
+      ))
+    }
+
+    <li
+      class="bg-line flex flex-col gap-6 rounded-2xl p-6 sm:p-8 md:col-span-2 md:flex-row md:items-center md:justify-between lg:col-span-3 lg:p-10"
+    >
+      <header class="space-y-2">
+        <h3
+          class="font-display text-wine text-4xl leading-none font-bold tracking-tight sm:text-5xl"
+        >
+          ¿No sabes qué necesitas?
+        </h3>
+        <p class="max-w-md leading-relaxed">
+          Cuéntame de tu marca y te digo por dónde empezar. Sin compromiso.
+        </p>
+      </header>
+      <Button
+        href={whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        size="lg"
+        variant="outline"
+        className="bg-gradient-accent border-pink text-wine hover:text-wine self-start hover:opacity-90 md:self-center"
+      >
+        <WhatsappIcon class="size-5" aria-hidden="true" />
+        Escríbeme por WhatsApp
+      </Button>
+    </li>
+  </ul>
+</section>
