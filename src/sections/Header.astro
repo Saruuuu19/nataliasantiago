@@ -1,13 +1,7 @@
 ---
 import { Menu, X } from "@lucide/astro";
+import { NAV_LINKS, SITE } from "@/lib/site";
 import Logo from "../../public/favicon.svg";
-
-const links = [
-  { label: "Sobre mí", href: "/#about" },
-  { label: "Servicios", href: "/portfolio" },
-  { label: "Redes Sociales", href: "/social" },
-  { label: "Contacto", href: "/contact" },
-];
 ---
 
 <header id="site-header" class="bg-wine relative z-10 text-white">
@@ -16,7 +10,7 @@ const links = [
     aria-label="Principal"
     class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-5 py-4 sm:px-8 md:flex-nowrap lg:px-12"
   >
-    <a id="logo" href="/" aria-label="Natalia Santiago">
+    <a id="logo" href="/" aria-label={SITE.name}>
       <Logo class="size-12" />
     </a>
     <button
@@ -36,7 +30,7 @@ const links = [
       class="w-full text-lg font-semibold md:flex md:w-auto md:items-center md:gap-8"
     >
       {
-        links.map(({ label, href }) => (
+        NAV_LINKS.map(({ label, href }) => (
           <li>
             <a href={href} class="block py-2.5 hover:text-gray-300 md:py-0">
               {label}
