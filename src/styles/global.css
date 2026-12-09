@@ -43,6 +43,12 @@
   --color-pink: #f6a8c4;
   --color-pink-strong: #b03a46;
   --gradient-accent: linear-gradient(to right, #f1abab 0%, #f6a8c4 100%);
+  --gradient-glow: radial-gradient(
+    ellipse 95% 85% at 100% 0%,
+    #6c0e0e 0%,
+    #450505 52%,
+    #280202 100%
+  );
 
   /* Dividers and card fills */
   --color-line: #e8dcc8;
@@ -96,6 +102,9 @@
     /* background-image (not shorthand) so bg-size/bg-position utilities
        keep working and the hover slide can animate */
     background-image: var(--gradient-accent);
+  }
+  .bg-gradient-glow {
+    background-image: var(--gradient-glow);
   }
 }
 
