@@ -15,6 +15,6 @@ export function whatsappUrl(message?: string): string {
 export const NAV_LINKS = [
   { label: "Sobre mí", href: "/#about" },
   { label: "Servicios", href: "/#services" },
-  { label: "Redes Sociales", href: "/social" },
+  { label: "Redes Sociales", href: "/#socials" },
   { label: "Contacto", href: "/contact" },
 ] as const;
