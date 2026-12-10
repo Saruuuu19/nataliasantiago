@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import PhoneFrame from "@/components/PhoneFrame.astro";
+import SectionMarker from "@/components/SectionMarker.astro";
+import portrait from "@/assets/images/socials-portrait.avif";
+---
+
+<section
+  id="socials"
+  aria-labelledby="socials-title"
+  class="mx-auto grid max-w-7xl gap-y-10 overflow-x-clip px-5 py-14 sm:px-8 md:py-20 lg:px-12"
+>
+  <SectionMarker id="socials-title" label="REDES SOCIALES" />
+
+  <p
+    class="font-display text-wine text-6xl leading-none font-bold tracking-tight sm:text-8xl"
+  >
+    SÍGUEME
+  </p>
+
+  <div
+    class="grid grid-cols-1 items-center justify-items-center gap-12 md:grid-cols-2 lg:flex lg:items-center lg:justify-center lg:gap-0 lg:py-12"
+  >
+    <PhoneFrame
+      label="Perfil de TikTok @nat_vsf"
+      class="relative z-10 lg:-mr-14 lg:w-86 lg:shrink-0 lg:translate-y-8 lg:-rotate-5 xl:w-88"
+    >
+      <blockquote
+        class="tiktok-embed"
+        cite="https://www.tiktok.com/@nat_vsf"
+        data-unique-id="nat_vsf"
+        data-embed-type="creator"
+      >
+        <section>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.tiktok.com/@nat_vsf?refer=creator_embed"
+            class="text-wine block px-6 py-16 text-center text-sm font-semibold underline-offset-4 hover:underline"
+          >
+            @nat_vsf en TikTok
+          </a>
+        </section>
+      </blockquote>
+    </PhoneFrame>
+
+    <figure
+      class="relative z-0 order-first w-full max-w-xs md:col-span-2 lg:order-0 lg:w-88 lg:max-w-none lg:shrink-0 xl:w-104"
+    >
+      <Image
+        src={portrait}
+        alt="Retrato de Natalia Santiago"
+        format="avif"
+        widths={[320, 480, 640, 832]}
+        sizes="(min-width: 80rem) 416px, (min-width: 64rem) 352px, 320px"
+        class="mx-auto h-auto w-full"
+      />
+    </figure>
+
+    <PhoneFrame
+      label="Perfil de Instagram @nat_sf01"
+      class="relative z-10 lg:-ml-14 lg:w-86 lg:shrink-0 lg:-translate-y-8 lg:rotate-5 xl:w-88"
+    >
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="https://www.instagram.com/nat_sf01/?utm_source=ig_embed&utm_campaign=loading"
+        data-instgrm-version="14"
+      >
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.instagram.com/nat_sf01/?utm_source=ig_embed&utm_campaign=loading"
+          class="text-wine block px-6 py-16 text-center text-sm font-semibold underline-offset-4 hover:underline"
+        >
+          @nat_sf01 en Instagram
+        </a>
+      </blockquote>
+    </PhoneFrame>
+  </div>
+</section>
+
+<script is:inline async src="https://www.tiktok.com/embed.js"></script>
+<script is:inline async src="https://www.instagram.com/embed.js"></script>
