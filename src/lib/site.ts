@@ -1,8 +1,8 @@
 export const SITE = {
   name: "Natalia Santiago",
+  title: "Natalia Santiago | Audiovisual, Branding y Fotografía",
   description:
-    "Portafolio de Natalia Santiago, productora, diseñadora y fotógrafa",
-  keywords: "Natalia Santiago, productora, diseñadora, fotógrafa, portafolio",
+    "Portafolio de Natalia Santiago en Barranquilla, Colombia. Producción audiovisual, branding, diseño gráfico y fotografía para marcas que buscan destacar.",
 } as const;
 
 export const WHATSAPP_NUMBER = "573133151110";
