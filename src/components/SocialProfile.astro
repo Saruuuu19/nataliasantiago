@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+import { Play } from "@lucide/astro";
+import PostIcon from "@/assets/socials-images/instagram/post-icon.svg";
+import ReelIcon from "@/assets/socials-images/instagram/reel-icon.svg";
+import InstagramIcon from "@/assets/svg/instagram.svg";
+import TiktokIcon from "@/assets/svg/tiktok.svg";
+import type { SocialProfileData } from "@/data/socials";
+
+type Props = SocialProfileData;
+
+const { platform, handle, subtitle, href, avatar, posts } = Astro.props;
+
+const isTikTok = platform === "tiktok";
+---
+
+<section class="flex h-full flex-col gap-3 px-3.5 pt-1 pb-2.5">
+  <header class="flex shrink-0 items-center gap-3">
+    <Image
+      src={avatar}
+      alt={`Foto de perfil de ${handle}`}
+      format="avif"
+      widths={[88, 176]}
+      sizes="44px"
+      class="ring-ink/10 size-11 shrink-0 rounded-full object-cover ring-1"
+    />
+    <hgroup class="min-w-0">
+      <h3 class="text-ink truncate text-sm leading-tight font-bold">
+        {handle}
+      </h3>
+      <p class="text-muted truncate text-xs leading-tight">{subtitle}</p>
+    </hgroup>
+  </header>
+
+  <ul
+    aria-label={`Publicaciones destacadas de ${handle}`}
+    class:list={[
+      "grid flex-1 content-start",
+      isTikTok ? "grid-cols-2 gap-2" : "grid-cols-3 gap-1.5",
+    ]}
+  >
+    {
+      posts.map((post, i) => (
+        <li
+          class:list={[
+            "bg-line relative overflow-hidden",
+            isTikTok ? "aspect-3/4 rounded-lg" : "aspect-4/5 rounded-md",
+          ]}
+        >
+          <Image
+            src={post.src}
+            alt={`Miniatura ${i + 1} de ${handle}`}
+            format="avif"
+            widths={isTikTok ? [180, 360] : [140, 280]}
+            sizes={isTikTok ? "140px" : "96px"}
+            class="size-full object-cover"
+          />
+          {post.kind === "video" && (
+            <span
+              aria-hidden="true"
+              class="absolute right-2 bottom-2 flex size-6 items-center justify-center rounded-full bg-black/45 text-white"
+            >
+              <Play class="size-3 translate-x-px fill-current" />
+            </span>
+          )}
+          {post.kind === "reel" && (
+            <ReelIcon
+              class="absolute top-1.5 right-1.5 size-4 text-white drop-shadow-sm"
+              aria-hidden="true"
+            />
+          )}
+          {post.kind === "post" && (
+            <PostIcon
+              class="absolute top-1.5 right-1.5 size-4 text-white drop-shadow-sm"
+              aria-hidden="true"
+            />
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      "focus-visible:outline-ink flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+      isTikTok
+        ? "bg-rose-600 hover:bg-rose-700"
+        : "bg-sky-600 hover:bg-sky-700",
+    ]}
+  >
+    {
+      isTikTok ? (
+        <TiktokIcon class="size-4 shrink-0" aria-hidden="true" />
+      ) : (
+        <InstagramIcon class="size-4 shrink-0" aria-hidden="true" />
+      )
+    }
+    Ver perfil
+  </a>
+</section>
