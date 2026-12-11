@@ -1,0 +1,90 @@
+---
+import { Send } from "@lucide/astro";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = "Enviar mensaje", class: className } = Astro.props;
+---
+
+<Button
+  type="submit"
+  size="lg"
+  data-send-button
+  className={cn(
+    "group relative w-full cursor-pointer overflow-hidden sm:w-auto sm:px-12",
+    className,
+  )}
+>
+  <Send
+    class="send-plane size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    aria-hidden="true"
+  />
+  <span data-send-label>{label}</span>
+</Button>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-send-button]",
+  );
+
+  for (const button of buttons) {
+    const plane = button.querySelector<SVGElement>(".send-plane");
+    if (!plane) continue;
+
+    const launch = () => {
+      plane.classList.remove("is-flying");
+      void plane.getBoundingClientRect();
+      plane.classList.add("is-flying");
+    };
+
+    button.addEventListener("send:launch", launch);
+
+    if (!button.closest("[data-contact-form]")) {
+      button.addEventListener("click", launch);
+    }
+
+    plane.addEventListener("animationend", () => {
+      plane.classList.remove("is-flying");
+    });
+  }
+</script>
+
+<style>
+  .send-plane.is-flying {
+    animation: plane-launch 750ms var(--ease-out-quart);
+  }
+
+  @keyframes plane-launch {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    20% {
+      transform: translate(-3px, 2px) scale(0.95);
+      opacity: 1;
+    }
+    55% {
+      transform: translate(22px, -22px) scale(0.85);
+      opacity: 0;
+    }
+    56% {
+      transform: translate(-18px, 18px) scale(0.85);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .send-plane.is-flying {
+      animation: none;
+    }
+  }
+</style>
