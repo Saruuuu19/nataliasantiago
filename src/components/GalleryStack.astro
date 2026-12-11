@@ -12,6 +12,7 @@ const {
   class: className,
 } = Astro.props;
 const cover = items?.[0];
+const serializedItems = items?.length ? serializeGallery(items) : [];
 const isLarge = size === "lg";
 
 const layerBase =
@@ -41,89 +42,100 @@ const backLayers = [
 ---
 
 {
-  cover && items?.length ? (
-    <button
-      type="button"
-      data-gallery-trigger
-      data-gallery={JSON.stringify(serializeGallery(items))}
-      aria-label={`Ver galería de ${title}`}
-      class={cn(
-        "group focus-visible:outline-pink relative mx-2 my-1.5 shrink-0 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4",
-        className,
-      )}
-    >
-      {backLayers.map(({ item, pos }) => {
-        const preview =
-          item?.type === "video" ? item.poster : item ? item.src : undefined;
-        return (
-          <span aria-hidden="true" class={`${layerBase} ${pos}`}>
-            {preview ? (
+  cover && serializedItems.length ? (
+    <>
+      <button
+        type="button"
+        data-gallery-trigger
+        data-gallery={JSON.stringify(serializedItems)}
+        aria-label={`Ver galería de ${title}`}
+        class={cn(
+          "group focus-visible:outline-pink relative mx-2 my-1.5 shrink-0 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4",
+          className,
+        )}
+      >
+        {backLayers.map(({ item, pos }) => {
+          const preview =
+            item?.type === "video" ? item.poster : item ? item.src : undefined;
+          return (
+            <span aria-hidden="true" class={`${layerBase} ${pos}`}>
+              {preview ? (
+                <Image
+                  src={preview}
+                  alt=""
+                  widths={thumbWidths}
+                  sizes={thumbSizes}
+                  loading="lazy"
+                  decoding="async"
+                  class="size-full object-cover"
+                />
+              ) : (
+                item?.type === "video" && (
+                  <video
+                    src={`${item.src}#t=0.001`}
+                    muted
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                    class="size-full object-cover"
+                  />
+                )
+              )}
+              <span class="absolute inset-0 bg-black/60" />
+            </span>
+          );
+        })}
+        {cover.type === "video" ? (
+          <>
+            {cover.poster ? (
               <Image
-                src={preview}
-                alt=""
+                src={cover.poster}
+                alt={cover.alt}
                 widths={thumbWidths}
                 sizes={thumbSizes}
                 loading="lazy"
                 decoding="async"
-                class="size-full object-cover"
+                class={thumbClass}
               />
             ) : (
-              item?.type === "video" && (
-                <video
-                  src={`${item.src}#t=0.001`}
-                  muted
-                  playsinline
-                  preload="metadata"
-                  aria-hidden="true"
-                  class="size-full object-cover"
-                />
-              )
+              <video
+                src={`${cover.src}#t=0.001`}
+                muted
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+                class={thumbClass}
+              />
             )}
-            <span class="absolute inset-0 bg-black/60" />
-          </span>
-        );
-      })}
-      {cover.type === "video" ? (
-        <>
-          {cover.poster ? (
-            <Image
-              src={cover.poster}
-              alt={cover.alt}
-              widths={thumbWidths}
-              sizes={thumbSizes}
-              loading="lazy"
-              decoding="async"
-              class={thumbClass}
-            />
-          ) : (
-            <video
-              src={`${cover.src}#t=0.001`}
-              muted
-              playsinline
-              preload="metadata"
+            <span
               aria-hidden="true"
-              class={thumbClass}
-            />
-          )}
-          <span
-            aria-hidden="true"
-            class="bg-surface/65 text-ink-inverted pointer-events-none absolute top-1/2 left-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
-          >
-            <Play class="size-4 fill-current" />
-          </span>
-        </>
-      ) : (
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          widths={thumbWidths}
-          sizes={thumbSizes}
-          loading="lazy"
-          decoding="async"
-          class={thumbClass}
-        />
-      )}
-    </button>
+              class="bg-surface/65 text-ink-inverted pointer-events-none absolute top-1/2 left-1/2 inline-flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
+            >
+              <Play class="size-4 fill-current" />
+            </span>
+          </>
+        ) : (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={thumbWidths}
+            sizes={thumbSizes}
+            loading="lazy"
+            decoding="async"
+            class={thumbClass}
+          />
+        )}
+      </button>
+      <figcaption class="sr-only">
+        <ul>
+          {serializedItems.map((entry) => (
+            <li>
+              <a href={entry.src}>{entry.alt}</a>
+            </li>
+          ))}
+        </ul>
+      </figcaption>
+    </>
   ) : placeholder ? (
     <figure
       aria-hidden="true"
