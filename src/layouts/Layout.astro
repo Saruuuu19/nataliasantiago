@@ -14,10 +14,17 @@ import { SITE } from "@/lib/site";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{SITE.name}</title>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <slot />
     <GalleryLightbox />
+    <script>
+      import { initScrollReveal } from "@/lib/scroll-reveal";
+      initScrollReveal();
+    </script>
   </body>
 </html>
 

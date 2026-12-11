@@ -14,9 +14,10 @@ const { tiktok, instagram } = SOCIAL_PROFILES;
   aria-labelledby="socials-title"
   class="mx-auto grid max-w-7xl gap-y-10 overflow-x-clip px-5 py-14 sm:px-8 md:py-20 lg:px-12"
 >
-  <SectionMarker id="socials-title" label="REDES SOCIALES" />
+  <SectionMarker id="socials-title" label="REDES SOCIALES" data-reveal />
 
   <p
+    data-reveal
     class="font-display text-wine text-6xl leading-none font-bold tracking-tight sm:text-8xl"
   >
     SÍGUEME
@@ -27,12 +28,14 @@ const { tiktok, instagram } = SOCIAL_PROFILES;
   >
     <PhoneFrame
       label={tiktok.label}
+      data-reveal="left"
       class="relative z-10 lg:-mr-14 lg:w-78 lg:shrink-0 lg:translate-y-8 lg:-rotate-5 xl:w-80"
     >
       <SocialProfile {...tiktok} />
     </PhoneFrame>
 
     <figure
+      data-reveal="media"
       class="relative z-0 order-first w-full max-w-xs md:col-span-2 lg:order-0 lg:w-88 lg:max-w-none lg:shrink-0 xl:w-104"
     >
       <Image
@@ -47,6 +50,7 @@ const { tiktok, instagram } = SOCIAL_PROFILES;
 
     <PhoneFrame
       label={instagram.label}
+      data-reveal="right"
       class="relative z-10 lg:-ml-14 lg:w-78 lg:shrink-0 lg:-translate-y-8 lg:rotate-5 xl:w-80"
     >
       <SocialProfile {...instagram} />

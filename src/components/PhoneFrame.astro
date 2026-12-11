@@ -1,7 +1,7 @@
 ---
 import { cn } from "@/lib/utils";
 
-const { label, class: className } = Astro.props;
+const { label, class: className, ...rest } = Astro.props;
 ---
 
 <article
@@ -10,6 +10,7 @@ const { label, class: className } = Astro.props;
     "bg-surface ring-ink/60 shadow-surface/35 relative flex w-full max-w-80 flex-col rounded-4xl p-2 shadow-2xl ring-2",
     className,
   )}
+  {...rest}
 >
   <span
     aria-hidden="true"

@@ -41,7 +41,12 @@ const experience = [
   aria-labelledby="about-title"
   class="mx-auto grid max-w-7xl items-start gap-x-8 gap-y-10 px-5 py-14 sm:px-8 md:grid-cols-12 md:py-20 lg:px-12 xl:gap-x-12"
 >
-  <SectionMarker id="about-title" label="SOBRE MI" class="md:col-span-12" />
+  <SectionMarker
+    id="about-title"
+    label="SOBRE MI"
+    class="md:col-span-12"
+    data-reveal
+  />
 
   <Image
     src={portrait}
@@ -49,10 +54,11 @@ const experience = [
     format="avif"
     widths={[320, 420, 521]}
     sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 42vw, 90vw"
+    data-reveal="media"
     class="mx-auto h-auto w-full max-w-sm md:col-span-5 md:max-w-none lg:col-span-4"
   />
 
-  <article class="space-y-4 md:col-span-7 lg:col-span-5">
+  <article data-reveal class="space-y-4 md:col-span-7 lg:col-span-5">
     <h3
       lang="en"
       class="font-display text-wine text-8xl leading-none font-bold tracking-tight"
@@ -104,13 +110,14 @@ const experience = [
   </article>
 
   <aside
+    data-reveal
     class="border-wine/20 space-y-7 md:col-span-12 md:grid md:grid-cols-2 md:gap-8 md:space-y-0 md:border-t md:pt-6 lg:col-span-3 lg:block lg:space-y-7 lg:border-t-0 lg:pt-0"
   >
     <section aria-labelledby="skills-title">
       <h3 id="skills-title" class="font-display text-wine text-4xl font-bold">
         HABILIDADES
       </h3>
-      <ul class="mt-4 flex flex-wrap items-center gap-2.5">
+      <ul data-stagger class="mt-4 flex flex-wrap items-center gap-2.5">
         {
           skills.map(({ name, logo }) => (
             <li>

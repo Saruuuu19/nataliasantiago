@@ -16,9 +16,10 @@ const whatsapp = whatsappUrl(
   aria-labelledby="services-title"
   class="mx-auto grid max-w-7xl gap-y-10 px-5 py-14 sm:px-8 md:py-20 lg:px-12"
 >
-  <SectionMarker id="services-title" label="SERVICIOS" />
+  <SectionMarker id="services-title" label="SERVICIOS" data-reveal />
 
   <p
+    data-reveal
     class="font-display text-wine text-6xl leading-none font-bold tracking-tight sm:text-8xl"
   >
     LO QUE HAGO
@@ -28,6 +29,7 @@ const whatsapp = whatsappUrl(
     {
       SERVICES.map(({ title, description, tags, gallery }, i) => (
         <li
+          data-reveal
           class:list={[
             "bg-gradient-glow text-ink-inverted grid min-h-64 grid-cols-12 gap-x-4 gap-y-6 rounded-2xl p-6 sm:gap-x-6 sm:p-8",
             i === 0 && "min-h-96 md:col-span-2 lg:row-span-2 lg:p-10",
@@ -93,6 +95,7 @@ const whatsapp = whatsappUrl(
     }
 
     <li
+      data-reveal
       class="bg-line flex flex-col gap-6 rounded-2xl p-6 sm:p-8 md:col-span-2 md:flex-row md:items-center md:justify-between lg:col-span-3 lg:p-10"
     >
       <header class="space-y-2">

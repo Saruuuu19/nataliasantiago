@@ -63,6 +63,7 @@
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -123,102 +124,86 @@ body {
 }
 
 /* ─────────────────────────────── Motion ─────────────────────────────── */
-/* Reveal + hero load. Gated behind html.js so content is never hidden when
-   JS is off, and behind prefers-reduced-motion for users who opt out. */
+/* Scroll reveals. Gated behind html.js so content stays visible if JS is off,
+   and behind prefers-reduced-motion for users who opt out of spatial motion. */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
     transition:
-      opacity 0.7s var(--ease-out-quart),
-      transform 0.7s var(--ease-out-quart);
+      opacity 0.65s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 0.65s var(--ease-out-expo) var(--reveal-delay, 0ms);
   }
+
+  /* Editorial shutter reveal for portraits and photography */
+  html.js [data-reveal="media"] {
+    clip-path: inset(8% 0 0 0 round 0.75rem);
+    transform: scale(1.04);
+    transition:
+      opacity 0.8s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 0.8s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      clip-path 0.8s var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  /* Lateral fan-in (composes with Tailwind's individual translate/rotate) */
+  html.js [data-reveal="left"] {
+    transform: translate3d(-28px, 14px, 0);
+    transition:
+      opacity 0.75s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 0.75s var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal="right"] {
+    transform: translate3d(28px, 14px, 0);
+    transition:
+      opacity 0.75s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 0.75s var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
   html.js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
 
-  /* Staggered children (service cards, gallery items) */
+  html.js [data-reveal="media"].is-visible {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+
+  /* Staggered list items (hero stack, skill badges, contact links) */
   html.js [data-stagger] > * {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
     transition:
-      opacity 0.6s var(--ease-out-quart),
-      transform 0.6s var(--ease-out-quart);
+      opacity 0.55s var(--ease-out-expo),
+      transform 0.55s var(--ease-out-expo);
   }
+
   html.js [data-stagger].is-visible > * {
     opacity: 1;
     transform: none;
   }
+
   html.js [data-stagger].is-visible > *:nth-child(1) {
-    transition-delay: 0.06s;
+    transition-delay: 0ms;
   }
   html.js [data-stagger].is-visible > *:nth-child(2) {
-    transition-delay: 0.14s;
+    transition-delay: 60ms;
   }
   html.js [data-stagger].is-visible > *:nth-child(3) {
-    transition-delay: 0.22s;
+    transition-delay: 120ms;
   }
   html.js [data-stagger].is-visible > *:nth-child(4) {
-    transition-delay: 0.3s;
+    transition-delay: 180ms;
   }
   html.js [data-stagger].is-visible > *:nth-child(5) {
-    transition-delay: 0.38s;
+    transition-delay: 240ms;
   }
   html.js [data-stagger].is-visible > *:nth-child(6) {
-    transition-delay: 0.46s;
-  }
-
-  /* Hero load — image first, then text top-to-bottom (≤1.2s total) */
-  html.js [data-hero] .hero-img-reveal,
-  html.js [data-hero] .hero-reveal {
-    opacity: 0;
-  }
-  html.js [data-hero].is-loaded .hero-img-reveal {
-    animation: hero-img 0.8s var(--ease-out-quart) both;
-  }
-  html.js [data-hero].is-loaded .hero-reveal {
-    animation: hero-rise 0.5s var(--ease-out-quart) both;
-  }
-  html.js [data-hero].is-loaded .hero-reveal-1 {
-    animation-delay: 0.15s;
-  }
-  html.js [data-hero].is-loaded .hero-reveal-2 {
-    animation-delay: 0.3s;
-  }
-  html.js [data-hero].is-loaded .hero-reveal-3 {
-    animation-delay: 0.42s;
-  }
-  html.js [data-hero].is-loaded .hero-reveal-4 {
-    animation-delay: 0.55s;
-  }
-  html.js [data-hero].is-loaded .hero-reveal-5 {
-    animation-delay: 0.68s;
+    transition-delay: 300ms;
   }
 }
 
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes hero-img {
-  from {
-    opacity: 0;
-    transform: scale(1.06);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Mobile menu — reduced-motion is handled by the global rule below */
+/* Mobile menu */
 #mobile-menu.open {
   animation: menu-in 0.3s var(--ease-out-quart);
 }
@@ -233,10 +218,7 @@ body {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  #mobile-menu.open {
+    animation: none;
   }
 }

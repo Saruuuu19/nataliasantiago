@@ -18,9 +18,10 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
   aria-labelledby="contact-title"
   class="mx-auto grid max-w-7xl gap-y-12 px-5 py-14 sm:px-8 md:py-20 lg:px-12"
 >
-  <SectionMarker id="contact-title" label="CONTACTO" />
+  <SectionMarker id="contact-title" label="CONTACTO" data-reveal />
 
   <p
+    data-reveal
     class="font-display text-wine text-5xl leading-none font-bold tracking-tight uppercase sm:text-7xl lg:text-8xl"
   >
     CUÉNTAME TU PROYECTO
@@ -28,6 +29,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
 
   <form
     data-contact-form
+    data-reveal
     novalidate
     class="mx-auto grid w-full max-w-3xl grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2"
   >
@@ -148,13 +150,17 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
   </form>
 
   <aside
+    data-reveal
     aria-labelledby="contact-methods-title"
     class="border-wine/15 mx-auto w-full max-w-3xl space-y-4 border-t pt-8 text-center"
   >
     <p id="contact-methods-title" class="text-muted text-sm font-medium">
       ¿Prefieres otro método?
     </p>
-    <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+    <ul
+      data-stagger
+      class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+    >
       <li>
         <a
           href={CONTACT.phoneHref}
